@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="white">
+<script>try{var k=localStorage.getItem('pp.skin');if(k)document.documentElement.dataset.skin=k}catch(e){}</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Posing Playbook</title>
+<meta name="claude:search" content="MyCamShop Studio posing playbook: a phone app of photo poses with real reference photos, grouped into categories such as women, men, couples, family, kids, maternity, debut and family with grandparents. Tap a category, read how to do each pose, save favourites to a shortlist and copy it to send. White or black theme with yellow accents; like a pocket pose guide app.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly studio tool, quick and clear for clients on a phone.
+   IDEA: a contact sheet / pocket pose deck — sketched pose frames on paper.
+   PICTURE: the grid of hand-drawn pose sketches itself.
+   COLOUR and TYPE: white paper, black ink, grease-pencil red for picks; Archivo + Inter.
+   LAYOUT: sticky search + chips, 2-col card grid, bottom sheet detail, bottom tab bar. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#16161a,#f1efe9);--mute:light-dark(#66666e,#a3a2a8);--card:light-dark(#f3f3f1,#1d1d21);--line:light-dark(#e2e1dc,#2e2e33);--acc:light-dark(#e0393e,#ff5f63);--k2:light-dark(#3567d6,#7fa3ff);--k3:light-dark(#b07a12,#e3ab3e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-skin]{--k2:#3567d6;--k3:#b07a12}
+html[data-skin] .chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+html[data-skin] .tab.on svg{stroke:var(--acc2)}
+html[data-skin] .say{border-left-color:var(--acc)}
+html[data-skin] .strip{background:var(--acc)}
+html[data-skin] .heart.on svg{fill:var(--acc);stroke:var(--onacc)}
+html[data-skin] .badge{background:var(--acc);color:var(--onacc)}
+html[data-skin] .sup{border-color:var(--acc)}html[data-skin] .sup h3{color:var(--acc2)}
+html[data-skin=white]{color-scheme:light;--bg:#ffffff;--ink:#141414;--mute:#66666e;--card:#f3f3f1;--line:#e2e1dc;--acc:#ffc61a;--acc2:#a37800;--onacc:#141414}
+html[data-skin=black]{color-scheme:dark;--bg:#0f0f10;--ink:#f5f5f0;--mute:#a3a2a8;--card:#1c1c1e;--line:#2e2e31;--acc:#ffd23f;--acc2:#ffd23f;--onacc:#141414}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.view{display:none}.view.on{display:block}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px max(4vw,14px) 8px;border-bottom:1px solid var(--line)}
+.strip{height:10px;margin:-14px calc(-1*max(4vw,14px)) 12px;background:var(--ink);-webkit-mask:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 16px) 0 0/100% 4px no-repeat,linear-gradient(#000,#000) 0 4px/100% 6px no-repeat;mask:repeating-linear-gradient(90deg,#000 0 10px,transparent 10px 16px) 0 0/100% 4px no-repeat,linear-gradient(#000,#000) 0 4px/100% 6px no-repeat}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ttl h1{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.sub{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.fsb{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:500}
+.fsb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.search{margin-top:10px;width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;font:16px Inter,sans-serif}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:transparent;font-size:14px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{position:relative;width:44px;height:44px;flex:none;border-radius:50%;overflow:hidden}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#fff}
+.logo svg{width:100%;height:100%;display:block}.lg-bg{fill:var(--acc)}.lg-fg{fill:#141414}
+.bt{display:flex;flex-direction:column;min-width:0}.bt b{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:13px;letter-spacing:.02em;color:var(--mute);line-height:1.2}
+.ttl h1{font-size:24px!important;line-height:1.05;white-space:nowrap}
+.fsb span.sw{display:block!important}
+.tools{display:flex;gap:8px;flex:none}
+#skb{width:40px;padding:0;justify-content:center}.sw{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(90deg,#fff 50%,#141414 50%)}
+.skins{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.skins button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:600}
+.skins button i{width:18px;height:18px;border-radius:50%;border:1px solid #888}
+.skins button.on{border:2px solid var(--ink)}
+
+@media(max-width:520px){.ttl h1{font-size:24px}.sub{display:none}.fsb span{display:none}.fsb{width:40px;padding:0;justify-content:center}.top{padding-top:10px}.search{height:42px;margin-top:8px}}
+</style>
+<header class="top">
+  <div class="strip"></div>
+  <div class="ttl"><div class="brand"><span class="logo"><img src="logo.png" alt="MyCamShop Studio logo" onerror="this.remove()"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" class="lg-bg"/><path class="lg-fg" d="M11 15h4l2-3h6l2 3h4v13H11z" /><circle class="lg-bg" cx="20" cy="21" r="4.2"/></svg></span><span class="bt"><b>MyCamShop Studio</b><h1>Posing Playbook</h1></span></div><div class="tools"><button class="fsb" id="skb" aria-label="Change theme"><span class="sw"></span></button><button class="fsb" id="fsb" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button></div></div>
+  <input id="q" class="search" type="search" placeholder="Search poses, e.g. couple, seated, walk" aria-label="Search poses">
+  <div class="chips" id="chips" role="tablist"></div>
+</header>
+
+<style>
+.wrap{padding:14px max(4vw,14px);max-width:1240px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.card{position:relative;background:var(--card);border-radius:14px;padding:6px 6px 10px;border:1px solid transparent;text-align:left;display:flex;flex-direction:column}
+.card:hover{border-color:var(--line)}
+.card svg{width:100%;aspect-ratio:120/110;display:block}
+.card>img{width:100%;aspect-ratio:120/110;object-fit:cover;object-position:50% 20%;border-radius:10px;display:block}
+.row img{width:64px;height:58px;flex:none;object-fit:cover;object-position:50% 20%;border-radius:10px}
+.card b{display:block;font-weight:600;font-size:15px;line-height:1.25;padding:2px 6px 0}
+.card small{display:block;color:var(--mute);font-size:13px;padding:2px 6px 0}
+.heart{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;border-radius:50%}
+.heart svg{width:24px;height:24px;aspect-ratio:auto;fill:none;stroke:var(--mute);stroke-width:2}
+.heart.on svg{fill:var(--acc);stroke:var(--acc)}
+.mig{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1.5px solid var(--acc);border-radius:14px;padding:12px 14px;margin-bottom:14px}.mig p{margin:0;flex:1 1 220px}
+.hint{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
+.cat{position:relative;display:block;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--card);text-align:left;aspect-ratio:4/5}
+.cat img,.cat svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.ct{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(transparent,rgb(0 0 0/.72));color:#fff}
+.ct b{display:block;font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:18px;line-height:1.15}
+.ct small{display:block;font-size:13px;opacity:.85}
+.empty{padding:40px 10px;text-align:center;color:var(--mute)}
+svg .p{fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .hd{fill:var(--card)}
+.k0{stroke:var(--ink)}.k1{stroke:var(--acc)}.k2{stroke:var(--k2)}.k3{stroke:var(--k3)}
+svg .gnd{stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 3}
+svg .prop{fill:none;stroke:var(--mute);stroke-width:1.6;opacity:.7}
+</style>
+<main>
+<section class="view on" id="v-poses"><div class="wrap"><div class="mig" id="mig" hidden><p id="migt"></p><button class="btn red" id="migb">Upload now</button></div><div class="grid" id="grid"></div></div></section>
+
+<style>
+.sec{max-width:720px;margin:0 auto;padding:18px max(4vw,14px)}
+.sec h2{font-size:26px;line-height:1.1;margin-bottom:6px}
+.lead{color:var(--mute);margin:0 0 16px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.row svg{width:64px;height:58px;flex:none;background:var(--card);border-radius:10px}
+.row .nm{flex:1}.row .nm b{display:block;font-weight:600}.row .nm small{color:var(--mute)}
+.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;flex:none;font-size:18px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.in{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;font:16px Inter,sans-serif}
+textarea.in{min-height:84px;resize:vertical}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--acc);color:var(--onacc,#fff)}
+pre.msg{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:14px;font:14px/1.5 Inter,sans-serif;margin:14px 0 0;user-select:all}
+.note{font-size:14px;color:var(--mute);margin-top:8px;min-height:20px}
+</style>
+<section class="view" id="v-list"><div class="sec">
+  <h2>My pose list</h2>
+  <p class="lead">Tap the heart on any pose to add it here. Put them in order, then copy the list and send it to your photographer by Messenger, Viber or text.</p>
+  <div id="list"></div>
+  <label for="nm">Your name</label><input id="nm" class="in" autocomplete="name">
+  <label for="ty">Session type</label>
+  <select id="ty" class="in"><option value="">Choose…</option><option>Solo portrait</option><option>Couple / prenup</option><option>Family</option><option>Kids / birthday</option><option>Graduation</option><option>Maternity</option><option>Corporate / headshot</option><option>Barkada / group</option><option>Debut</option></select>
+  <label for="nt">Notes for your photographer</label><textarea id="nt" class="in" placeholder="Best side, outfits you're bringing, things you want to avoid…"></textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn red" id="copy">Copy list to send</button><button class="btn alt" id="clr">Clear list</button></div>
+  <div class="note" id="cnote" aria-live="polite"></div>
+  <pre class="msg" id="msg"></pre>
+</div></section>
+
+<style>
+.tips h3{font-size:19px;margin:22px 0 8px}
+.tips ul{margin:0;padding-left:20px}.tips li{margin:6px 0}
+.tips li b{font-weight:600}
+</style>
+<section class="view" id="v-prep"><div class="sec tips">
+  <h2>Before your session</h2>
+  <p class="lead">A little prep makes every pose look better.</p>
+  <h3>What to wear</h3>
+  <ul>
+    <li><b>Solid colours</b> photograph better than busy prints, big logos or tiny stripes.</li>
+    <li><b>Fitted, not tight.</b> Clothes that follow your shape look neat in every pose.</li>
+    <li><b>Bring 2–3 outfits</b>: one casual, one dressy, one that feels most like you.</li>
+    <li><b>Couples and families:</b> coordinate, don't match. Pick 2–3 colours that everyone mixes.</li>
+    <li><b>Seated poses</b> need skirts and dresses long enough to sit comfortably.</li>
+    <li>Wear neutral undergarments, and bring comfy shoes for between shots.</li>
+  </ul>
+  <h3>The day before and the day of</h3>
+  <ul>
+    <li>Sleep well and drink water. It shows in your skin and eyes.</li>
+    <li>Iron or steam outfits and hang them up so they don't crease.</li>
+    <li>Finish hair and makeup about an hour before, and bring powder, lip colour and a comb.</li>
+    <li>Arrive 10 minutes early to change and settle in.</li>
+  </ul>
+  <h3>During the shoot</h3>
+  <ul>
+    <li>Pick 5–10 favourite poses here. You don't need to memorise them; your photographer will guide you.</li>
+    <li>Tell your photographer your best side and anything you're shy about.</li>
+    <li>Breathe out and drop your shoulders right before the shot.</li>
+    <li>Move a little between frames: small changes give you more choices.</li>
+    <li>Laughing is allowed. Some of the best photos happen between poses.</li>
+  </ul>
+  <h3>With kids</h3>
+  <ul>
+    <li>Book after nap time, and bring a clean snack and a favourite toy.</li>
+    <li>Kids follow games, not instructions. Let them play and we'll catch the moment.</li>
+  </ul>
+</div></section>
+
+<style>
+.about{background:var(--card);border-radius:16px;padding:18px;margin-top:6px}
+.about dl{display:grid;grid-template-columns:7.5em 1fr;gap:6px 10px;margin:14px 0 0;font-size:15px}
+.about dt{color:var(--mute)}.about dd{margin:0;overflow-wrap:anywhere}
+.sup{border:1.5px solid var(--acc);border-radius:16px;padding:18px;margin-top:14px}
+.sup h3{font-size:18px;color:var(--acc);margin-bottom:6px}
+.foot{text-align:center;color:var(--mute);font-size:13px;margin:26px 0 6px}
+</style>
+<section class="view" id="v-about"><div class="sec">
+  <h2>About</h2>
+  <div class="about">
+    <h3 style="font-size:20px">MyCamShop Studio · Posing Playbook <span style="color:var(--mute);font-weight:500;font-size:15px">v1.0</span></h3>
+    <p style="margin:6px 0 0">A pocket pose guide for photography clients: browse sketched poses, learn how to do each one, and send your picks to your photographer before the shoot.</p>
+    <dl><dt>Developer</dt><dd>A.Verador</dd><dt>Email</dt><dd>avworks001@gmail.com</dd><dt>Poses</dt><dd id="pc"></dd><dt>Saved on</dt><dd>This phone only (your list stays in this browser)</dd></dl>
+  </div>
+  <div class="about" style="margin-top:14px"><h3 style="font-size:18px">Theme</h3><div class="skins" id="skins"><button data-s="white"><i style="background:#fff"></i>White</button><button data-s="black"><i style="background:#141414"></i>Black</button></div></div>
+  <div class="sup">
+    <h3>Support AVWORKS free apps</h3>
+    <p style="margin:0">Free to use, always. If this app helped you today, consider a small tip via GCash. Salamat po!</p>
+    <p style="margin:10px 0 0"><a href="mailto:avworks001@gmail.com?subject=AVWORKS%20Posing%20Playbook%20v1.0" style="color:var(--ink)">avworks001@gmail.com</a></p>
+  </div>
+  <h2 style="margin-top:28px">All Seedream prompts</h2>
+  <p class="lead">Each prompt has a file name. Save every photo you generate with its file name, then send them all together so they can be built into the app.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" id="cpall">Copy all prompts</button></div>
+  <div class="note" id="cpnote" aria-live="polite"></div>
+  <div id="plist"></div>
+  <p class="foot">© 2026 AVWORKS · Developed by A.Verador</p>
+</div></section>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tab{height:58px;border:0;background:transparent;font-size:13px;font-weight:500;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--ink)}.tab.on svg{stroke:var(--acc)}
+.badge{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px;line-height:18px;margin-left:3px}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <button class="tab on" data-v="poses"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Poses</button>
+  <button class="tab" data-v="list"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>My list<span class="badge" id="bdg" hidden></span></span></button>
+  <button class="tab" data-v="prep"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg>Prep</button>
+  <button class="tab" data-v="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
+</nav>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.45);display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+.sheet .big{background:var(--card);border-radius:16px}
+.sheet .big svg{width:100%;aspect-ratio:120/110;display:block;max-height:46vh}
+.sheet h2{font-size:26px;line-height:1.1;margin:14px 0 6px}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.meta span{font-size:13px;padding:3px 10px;border-radius:12px;background:var(--card);color:var(--mute)}
+.blk{margin-top:14px}.blk h3{font-size:15px;margin-bottom:4px}
+.blk p{margin:0}
+.say{border-left:4px solid var(--acc);padding-left:12px}
+.acts{display:grid;grid-template-columns:48px 1fr 48px;gap:10px;margin-top:18px}
+.acts .ib{width:48px;height:48px}
+.big{position:relative;overflow:hidden}
+.big img{width:100%;max-height:62vh;object-fit:contain;display:block}
+.mini{position:absolute;right:8px;bottom:8px;width:84px;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+.sheet .mini svg{max-height:none}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap}
+label.btn{display:inline-flex;align-items:center;margin:0;font-size:16px}
+.sheet pre.msg{user-select:text;margin:0 0 10px}
+.fn{margin:0 0 8px;font-size:15px}.fn b{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere;user-select:all}
+.pl{border-bottom:1px solid var(--line);padding:12px 0}.pl b{display:block;font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}.pl p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+</style>
+<div class="scrim" id="scrim" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sname" id="sheet"></div>
+</div>
+
+<script>
+{
+const CATS={women:'Women',men:'Men',couples:'Couples',family:'Family',mom:'Mom',dad:'Dad',md:'Mom & Dad',f3:'Family of 3',f4:'Family of 4',gp:'With grandparents',mk:'Mom & kid',dk:'Dad & kids',kids:'Kids',grad:'Graduation',debut:'Debut',predebut:'Pre-debut casual',mat:'Maternity',corp:'Corporate',group:'Groups'};
+const HIDE=[6,30,31,32,33,34,35,39,40,41,42,43,44,45,46,47];
+const R={down:[8,4],hip:[40,-25],face:[25,165],up:[165,175],hair:[140,-150],cross:[12,-100],pocket:[14,-4],hold:[25,-70],behind:[4,-20],belly:[5,-75],chest:[20,-150],knee:[30,50],chin:[30,175]};
+const L={stand:[4,2],pop:[14,-8],step:[22,10],cross:[-10,-14],wide:[14,10],jump:[40,-20],cc:[80,-80]};
+const P=[
+['women','Classic S-curve','Easy','Put your weight on your back leg, bend the front knee in a little, and rest one hand lightly on your waist.','Leave a small gap between your arm and waist so your shape shows.',[{la:'down',ra:'hip',rl:'pop',lean:-4,hd:6}]],
+['women','Over-the-shoulder look','Easy','Turn your body away from the camera, then look back over your shoulder with your chin slightly down.','Shot from a little above eye level, this gives a clean jawline.',[{lean:4,hd:-12,f:-1,la:'behind',ll:'step'}]],
+['women','Hair in motion','Medium','Run your fingers slowly through your hair from the top. Keep moving while the photographer shoots.','Keep your elbow away from your face so it doesn\'t block the light.',[{ra:'hair',rl:'pop',hd:8}]],
+['women','Slow walk','Medium','Walk slowly toward the camera, placing one foot just in front of the other. Let your arms swing naturally.','The frame where the front foot lands usually looks best.',[{la:[-12,-6],ra:[18,10],rl:[12,-14]}]],
+['women','Chin on hand','Easy','Sit tall at the edge of the stool, lean in a little, and rest your chin lightly on your hand.','Touch, don\'t press: pressing squishes the cheek.',[{x:52,hy:64,ll:[88,2],rl:[86,6],ra:'chin',la:[30,50],lean:10}],['stool']],
+['women','Wall lean','Easy','Rest one shoulder on the wall, cross your outside foot over, and keep your body at an angle to the camera.','An angled body looks slimmer than standing flat against the wall.',[{x:56,lean:8,ra:[20,10],la:'hip',rl:'cross'}],['wall:67']],
+['women','Hug your knees','Easy','Sit on the floor, pull your knees up, wrap your arms around them, and tilt your head toward the camera.','Great for casual outfits and outdoor grass or sand.',[{x:48,hy:88,ll:[140,20],rl:[135,25],la:[40,60],ra:[30,40],lean:-8,hd:6}]],
+['men','Folded arms','Easy','Stand tall with feet about shoulder-width apart and fold your arms loosely across your chest.','Relax your hands; don\'t squeeze to make the arms look bigger.',[{la:'cross',ra:'cross',ll:'wide',rl:'wide'}]],
+['men','Pockets and weight shift','Easy','Put your hands in your pockets with thumbs out, and shift your weight onto one leg.','Thumbs out reads relaxed and confident.',[{la:'pocket',ra:'pocket',rl:'pop',lean:3}]],
+['men','Jacket button','Medium','Act like you\'re buttoning your jacket and look just past the camera.','A natural, candid look for suits and barong.',[{ra:'chest',la:[-15,150],hd:-6,f:1}]],
+['men','Elbows on knees','Easy','Sit forward on the stool, elbows on your knees, hands loosely together.','Shot slightly below eye level for a strong look.',[{x:50,hy:64,ll:[88,2],rl:[84,4],lean:22,ra:[45,60],la:[40,70]}],['stool']],
+['men','The walk-by','Medium','Walk past the camera and look off to the side, like someone just called your name.','Hands in one pocket or holding a jacket over the shoulder both work.',[{ll:'step',rl:'step',hd:14,f:1,ra:'pocket',la:[-20,-10]}]],
+['men','Wall lean, knee up','Easy','Lean your back on the wall, bend one knee and rest that foot against the wall behind you.','Keep your chin level; leaning back makes people look up their nose.',[{x:60,lean:-6,la:[-25,-15],ra:'pocket',rl:[25,-30]}],['wall:48']],
+['couples','Forehead touch','Easy','Face each other, close your eyes, and gently rest your foreheads together.','Breathe slowly; it softens the shoulders and the faces.',[{x:50,lean:8,ra:[30,60],f:1},{x:70,lean:-8,la:[-40,20],f:-1}]],
+['couples','Back hug','Easy','Stand behind your partner, wrap your arms around their waist, and rest your chin near their shoulder.','The front partner can hold the hugging hands.',[{x:64,lean:-5,hd:-8,la:[-20,-60],ra:[-20,-60],f:-1},{x:55,hd:-6,rl:'pop'}]],
+['couples','Hand-in-hand walk','Easy','Hold hands and walk slowly toward the camera, talking to each other, not to the camera.','Talk about something funny; real laughs beat posed smiles.',[{x:44,ra:[35,20],ll:'step',rl:'step',hd:8,f:1},{x:76,la:[-35,-20],ll:'step',rl:'step',hd:-8,f:-1}]],
+['couples','The almost-kiss','Medium','Lean in as if you\'re about to kiss, and stop just before your lips touch.','Hold for a few seconds; the tension makes the photo.',[{x:51,lean:12,hd:6,f:1,ra:[35,70]},{x:69,lean:-12,hd:-6,f:-1,la:[-30,-10]}]],
+['couples','The twirl','Medium','Hold your partner\'s hand up high and spin them slowly under your arm.','Shoot a burst; flowing dress or hair sells the movement.',[{x:52,ra:[170,175],f:1},{x:68,la:[-170,-175],ll:[-6,-20],rl:[20,-20],lean:-4}]],
+['couples','Side-by-side sit','Easy','Sit close on the floor, lean your heads toward each other, and share a laugh.','Great at the beach or on a picnic blanket.',[{x:40,hy:88,ll:[86,92],rl:[80,95],lean:8,hd:8,ra:[20,40]},{x:68,hy:88,ll:[140,20],rl:[135,25],lean:-6,hd:-8,la:[40,60],ra:[30,40]}]],
+['family','Stagger line-up','Easy','Parents on the outside, little one in front. Everyone lean in until shoulders touch.','No gaps between people; close groups look warmer.',[{x:36,s:.95,ra:[25,10]},{x:84,s:.9,la:[-25,-10]},{x:60,s:.62}]],
+['family','Shoulder ride','Medium','Lift your child onto your shoulders and hold their feet. Both of you look at the camera, or up at each other.','Kids feel safe and happy up high, so the smiles come easily.',[{x:60,s:.85,ra:[40,140],la:[-40,-140]},{x:60,s:.55,hy:26,ll:[-50,-10],rl:[50,10],la:'up',ra:'up'}]],
+['family','Family walk','Easy','Hold hands with your child in the middle and walk toward the camera. Swing them on three.','The "one, two, three, swing!" frame is usually the favourite.',[{x:30,s:.9,ra:[35,20],ll:'step',rl:'step'},{x:90,s:.9,la:[-35,-20],ll:'step',rl:'step'},{x:60,s:.6,la:[-70,-80],ra:[70,80]}]],
+['family','Superman lift','Medium','Hold your child flat like they\'re flying and zoom them toward the camera.','Support the chest and hips; keep it low and safe.',[{x:48,s:.9,ra:[80,100],la:[60,95],ll:'wide',rl:'wide'},{x:76,s:.5,hy:33,lean:90,ll:[-95,-95],rl:[-92,-88],la:[100,95],ra:[96,92]}]],
+['family','Floor cuddle','Easy','Sit on the floor with your child between you, and lean in close.','Shoot from the kids\' eye level.',[{x:34,hy:88,ll:[86,92],rl:[82,95],lean:6,ra:[30,40]},{x:86,hy:88,ll:[-86,-92],rl:[-82,-95],lean:-6,la:[-30,-40]},{x:60,s:.6,hy:88,ll:'cc',rl:'cc'}]],
+['kids','Jump for joy','Easy','On three, jump as high as you can!','Count out loud and shoot a burst.',[{s:.72,hy:50,ll:'jump',rl:'jump',la:'up',ra:'up'}]],
+['kids','Peekaboo','Easy','Cover your eyes with your hands… now peekaboo!','The reveal gives the biggest smile; be ready.',[{s:.72,la:'face',ra:'face'}]],
+['kids','Criss-cross sit','Easy','Sit criss-cross on the floor with your hands on your knees, and show your biggest smile.','A favourite toy in the lap helps shy kids.',[{s:.72,hy:88,ll:'cc',rl:'cc',la:'knee',ra:'knee'}]],
+['kids','Secret whisper','Easy','Whisper something silly in your friend\'s or sibling\'s ear!','Suggest the secret: "Tell them they smell like a banana."',[{x:50,s:.7,lean:10,hd:10,f:1,ra:[30,170]},{x:70,s:.68,hd:-6,f:-1}]],
+['kids','Big bear hug','Easy','Give yourself the biggest, tightest bear hug!','Games work better than instructions with little ones.',[{s:.72,la:'cross',ra:'cross',hd:8}]],
+['grad','Proud diploma','Easy','Hold your diploma with both hands at waist height. Chin up, big proud smile.','Hold it slightly angled so it doesn\'t reflect the lights.',[{la:'hold',ra:'hold',rl:'pop'}]],
+['grad','Cap toss','Medium','Toss your cap up and look up at it as it falls.','Shoot a burst; toss a few times to get the right one.',[{ra:'up',hd:-8,rl:'pop'}]],
+['grad','Look back at school','Easy','Walk away a few steps, then look back over your shoulder with your diploma in hand.','Frame the school building or gate behind you.',[{lean:3,hd:-12,f:-1,la:'hold',ll:'step'}]],
+['grad','With proud parents','Easy','Stand in the middle with your parents on each side, arms around you.','Mix in a candid where parents look at you, not the camera.',[{x:34,s:.92,ra:[40,80]},{x:86,s:.9,la:[-40,-80]},{x:60,la:'hold',ra:'hold'}]],
+['grad','Seated with books','Easy','Sit on the stool with books or your diploma on your lap and a relaxed smile.','Cross the ankles, not the knees, for a neat line.',[{x:52,hy:64,ll:[88,2],rl:[86,20],ra:'hold',la:'hold',lean:4}],['stool']],
+['mat','Bump cradle','Easy','Turn to the side, place one hand under the bump and one on top, and look down softly.','Side view shows the bump best.',[{lean:-6,b:1,ra:'belly',la:[-5,75],rl:'pop',hd:10}]],
+['mat','Kiss the bump','Medium','Partner kneels and gently kisses the bump while mum rests a hand on their head.','Shoot from the side, at the partner\'s eye level.',[{x:50,lean:-6,b:1,ra:[20,-60],hd:10},{x:78,hy:70,ll:[3,90],rl:[8,95],lean:-20,f:-1,la:[-50,-70]}]],
+['mat','Hands on bump','Easy','Face the camera at a slight angle and rest both hands on your bump.','Spread your fingers a little so they look relaxed.',[{b:1,lean:-4,la:[-5,75],ra:[20,-30],rl:'pop'}]],
+['mat','Seated glow','Easy','Sit on the stool, one hand on the bump, and look down at it.','Window light from the side is very flattering.',[{x:50,hy:64,ll:[88,2],rl:[86,10],b:1,hd:14,ra:'belly',la:[30,50]}],['stool']],
+['corp','Lean-in headshot','Easy','Lean slightly toward the camera from your hips, push your forehead forward a little, and give a soft smile.','The forward-and-down chin trick defines the jawline.',[{lean:8,hd:-4}]],
+['corp','Confident fold','Easy','Fold your arms loosely, shift your weight to one leg, and smile with your eyes.','Turn your body 30° away and your face back to the camera.',[{la:'cross',ra:'cross',rl:'pop'}]],
+['corp','Desk presence','Medium','Sit at the desk, lean in slightly, and rest your forearms on the table.','Clear the desk except for one or two neat props.',[{x:44,hy:64,ll:[88,2],rl:[86,4],lean:6,ra:[50,85],la:[45,80]}],['stool','table']],
+['corp','Notebook hold','Easy','Hold a notebook or folder against your chest with one arm, the other relaxed.','Use a prop that fits your work: tablet, stethoscope, tools.',[{ra:'chest',lean:2,rl:'pop'}]],
+['corp','Team stagger','Easy','Stand in a loose row, each angled toward the centre, with different arm poses.','Mix arm poses so the team doesn\'t look copy-pasted.',[{x:30,s:.88,ra:'hip'},{x:60,s:.95,la:'cross',ra:'cross'},{x:90,s:.9,la:'pocket',ra:'pocket'}]],
+['group','Height stagger','Easy','Stand close in a row, tallest in the middle, and lean in toward the centre.','Overlap shoulders a little so there are no gaps.',[{x:24,s:.78,ra:'hip'},{x:48,s:.86},{x:72,s:.82,la:'hip'},{x:96,s:.74,rl:'pop'}]],
+['group','Arm-in-arm row','Easy','Put your arms around each other\'s shoulders and lean your heads in.','Great for barkada and debut cotillion groups.',[{x:24,s:.8,ra:[100,90]},{x:48,s:.82,ra:[100,90],hd:6},{x:72,s:.82,ra:[100,90],hd:-6},{x:96,s:.8,la:'hip'}]],
+['group','Group jump','Medium','Everyone jump on three! Arms up, knees bent.','Shoot a burst and count out loud.',[{x:32,s:.8,hy:44,ll:'jump',rl:'jump',la:'up',ra:'up'},{x:60,s:.85,hy:40,ll:'jump',rl:'jump',la:'up',ra:[60,80]},{x:88,s:.78,hy:46,ll:'jump',rl:'jump',ra:'up',la:'down'}]],
+['group','Walk toward camera','Easy','Walk toward the camera together, chatting and laughing.','Ask the group to walk slowly; fast walking blurs.',[{x:32,s:.82,ll:'step',rl:'step',hd:8,f:1},{x:60,s:.88,ll:'step',rl:'step',ra:'pocket'},{x:88,s:.8,ll:'step',rl:'step',hd:-8,f:-1}]],
+['mom','Mom: hand on heart','Easy','Stand at an angle, shift your weight to the back leg, and rest one hand softly on your chest. Gentle smile.','Keep the hand relaxed with fingers slightly apart.',[{ra:'chest',rl:'pop',lean:-3,hd:5}]],
+['mom','Mom: seated elegance','Easy','Sit on the stool, cross your ankles, and rest your hands on your lap. Sit tall and tilt your head slightly.','Angle the knees away from the camera for a slimmer line.',[{x:52,hy:64,ll:[88,2],rl:[86,20],ra:[30,50],la:[30,40],lean:4}],['stool']],
+['mom','Mom: candid laugh','Easy','Look down, laugh, and bring one hand lightly up near your face.','Ask her to think of a funny moment with the kids.',[{ra:'face',rl:'pop',hd:12}]],
+['dad','Dad: relaxed lean','Easy','Lean your back on the wall, hands in pockets, and cross one ankle over the other.','Chin level, shoulders down, easy smile.',[{x:60,lean:-5,la:'pocket',ra:'pocket',rl:'cross'}],['wall:46']],
+['dad','Dad: watch check','Easy','Pretend to check your watch and glance off to the side.','A natural candid for the dad who hates posing.',[{ra:[25,-120],la:[-15,110],hd:12,f:1}]],
+['dad','Dad: seated ankle on knee','Easy','Sit on the stool and rest one ankle on the opposite knee, hands relaxed.','Lean slightly forward so the shirt doesn\'t bunch.',[{x:50,hy:64,ll:[88,2],rl:[70,-40],lean:4,ra:[30,40],la:[30,50]}],['stool']],
+['md','Mom & Dad: side hug','Easy','Stand side by side. Dad wraps an arm around Mom\'s shoulders, Mom rests a hand on his chest.','Lean the heads in slightly toward each other.',[{x:48,ra:[110,70],f:1},{x:72,la:[-35,-110],hd:-8,f:-1}]],
+['md','Mom & Dad: forehead kiss','Easy','Dad gently kisses Mom\'s forehead while she closes her eyes and smiles.','Mom can hold Dad\'s shirt or rest a hand on his waist.',[{x:52,lean:10,hd:10,f:1,ra:[30,60]},{x:69,s:.92,lean:-4,hd:-10,f:-1,la:[-30,-60]}]],
+['md','Mom & Dad: back to back','Easy','Stand back to back, fold your arms, and smile at the camera over your shoulders.','Fun and confident; great as a cover photo.',[{x:50,la:'cross',ra:'cross',lean:-3},{x:70,la:'cross',ra:'cross',lean:3,s:.94}]],
+['f3','Family of 3: kneeling hug','Easy','Parents kneel on each side and hug the kid in the middle. Everyone cheek to cheek.','Get down to the kid\'s height for this one.',[{x:34,hy:72,ll:[2,-92],rl:[60,0],ra:[60,90]},{x:86,hy:72,ll:[-60,0],rl:[-2,92],la:[-60,-90]},{x:60,s:.6}]],
+['f3','Family of 3: kid on hip','Easy','Dad holds the kid on his hip, Mom leans in close, and everyone touches heads.','Ask the kid to hug both parents\' necks.',[{x:46,ra:[40,-60],la:[-10,80]},{x:76,lean:-8,hd:-6,la:[-40,-20]},{x:56,s:.5,hy:46,ll:[60,10],rl:[70,20],la:[-40,-100]}]],
+['f3','Family of 3: piggyback','Medium','Dad gives the kid a piggyback ride while Mom walks beside, laughing.','Walk slowly toward the camera and shoot a burst.',[{x:50,lean:8,la:[-30,-60],ra:[30,60],ll:'step',rl:'step'},{x:46,s:.55,hy:40,lean:12,la:[60,100],ra:[60,100],ll:[60,-20],rl:[70,-10]},{x:82,s:.92,ll:'step',rl:'step',hd:-10,f:-1}]],
+['f4','Family of 4: classic stagger','Easy','Parents stand behind, kids in front. Hands on the kids\' shoulders, everyone leaning in.','Smallest kid in front of the taller parent.',[{x:36,s:.95,ra:[25,10]},{x:84,s:.9,la:[-25,-10]},{x:52,s:.6},{x:70,s:.52}]],
+['f4','Family of 4: floor cuddle','Easy','Everyone sits close on the floor, kids on the parents\' laps, heads together.','Shoot from low, at the kids\' eye level.',[{x:32,hy:88,ll:[86,92],rl:[82,95],lean:8,ra:[40,60]},{x:88,hy:88,ll:[-86,-92],rl:[-82,-95],lean:-8,la:[-40,-60]},{x:50,s:.55,hy:84,ll:'cc',rl:'cc'},{x:70,s:.5,hy:84,ll:'cc',rl:'cc'}]],
+['f4','Family of 4: walking line','Easy','Hold hands in a line and walk toward the camera, chatting and laughing.','Kids in the middle; parents swing them on three.',[{x:22,s:.88,ra:[35,20],ll:'step',rl:'step'},{x:98,s:.86,la:[-35,-20],ll:'step',rl:'step'},{x:48,s:.58,la:[-70,-80],ra:[70,80]},{x:72,s:.52,la:[-70,-80],ra:[70,80]}]],
+['mk','Mom & kid: nose to nose','Easy','Mom kneels down and touches noses with her kid. Both giggle.','Catch the moment just before the laugh.',[{x:46,hy:72,ll:[2,-92],rl:[60,0],lean:18,hd:10,f:1,ra:[60,80]},{x:74,s:.6,hd:-6,f:-1}]],
+['mk','Mom & kid: lap hug','Easy','Mom sits on the floor and the kid sits on her lap, hugging her neck.','Mom looks at the kid, kid looks at the camera.',[{x:52,hy:88,ll:[86,92],rl:[80,95],lean:-4,ra:[50,-40]},{x:66,s:.55,hy:80,ll:[70,20],rl:[60,10],la:[-60,-110],hd:-8}]],
+['mk','Mom & kid: spin around','Medium','Mom holds her kid\'s hands and spins around slowly.','Shoot a burst; the flying feet are the shot.',[{x:46,lean:-10,ra:[80,90],f:1},{x:78,s:.55,hy:52,lean:-30,la:[-80,-90],ll:[30,40],rl:[50,60]}]],
+['dk','Dad & kids: shoulder and hand','Medium','One kid rides on Dad\'s shoulders, the other holds his hand.','Ask the kid on top to put their hands on Dad\'s head.',[{x:56,s:.85,ra:[40,140],la:[-30,-20]},{x:56,s:.55,hy:26,ll:[-50,-10],rl:[50,10],la:'up',ra:'up'},{x:32,s:.55,ra:[40,30]}]],
+['dk','Dad & kids: double carry','Medium','Dad holds one kid in each arm, everyone smiling at the camera.','Kids hold on to Dad\'s neck for safety and closeness.',[{x:60,s:.9,ra:[40,-60],la:[-40,60]},{x:46,s:.48,hy:46,ll:[60,10],rl:[70,20],ra:[60,110]},{x:74,s:.46,hy:46,ll:[-60,-10],rl:[-70,-20],la:[-60,-110]}]],
+['dk','Dad & kids: floor play','Easy','Dad sits on the floor with the kids climbing on his back and shoulders, all laughing.','Let them play for a minute and shoot candidly.',[{x:56,hy:88,ll:[86,92],rl:[140,20],lean:10,ra:[30,40]},{x:40,s:.5,hy:60,lean:30,la:[60,80],ra:[70,90]},{x:80,s:.5,ra:'up',la:[-60,-80]}]],
+['debut','Debut: gown spread','Easy','Stand tall, hold your skirt slightly out at both sides, and lift your chin with a proud smile.','Show off the whole gown; shoot from slightly low.',[{ra:[35,40],la:[-35,-40],rl:'pop'}]],
+['debut','Debut: tiara touch','Easy','Lightly touch your tiara with one hand and give a soft, dreamy smile.','Keep the elbow out so the face stays clear.',[{ra:'hair',rl:'pop',hd:6}]],
+['debut','Debut: bouquet hold','Easy','Hold your bouquet with both hands at waist height and smile at the camera.','Hold it a bit lower than you think so it doesn\'t hide the gown.',[{la:'hold',ra:'hold',rl:'pop',hd:4}]],
+['debut','Debut: look back','Easy','Turn your back to the camera, then look back over your shoulder.','Shows the back of the gown and the hairstyle.',[{lean:3,hd:-12,f:-1,la:'behind',ll:'step'}]],
+['debut','Debut: seated with gown','Easy','Sit on the chair, spread the gown around you, and rest your hands on your lap.','Fluff the skirt so it pools nicely on the floor.',[{x:52,hy:64,ll:[88,2],rl:[86,10],ra:[30,50],la:[30,40],lean:4}],['stool']],
+['debut','Debut: gown twirl','Medium','Spin slowly so your gown flares out, arms slightly open.','Shoot a burst; the fullest flare is the keeper.',[{ra:[60,80],la:[-60,-80],hd:8,ll:[-6,-20],rl:[20,-20]}]],
+['debut','Debut: father-daughter dance','Easy','Dance slowly with Dad: one hand on his shoulder, the other in his hand, both smiling.','Shoot from the side so both faces show.',[{x:50,ra:[110,70],f:1,s:.92},{x:70,la:[-60,-90],ra:'down',f:-1}]],
+['debut','Debut: dreamy look up','Easy','Clasp your hands softly near your chest and look up as if making a wish.','Great with a window or backlight.',[{ra:[20,-150],la:[-15,150],hd:-10}]],
+['predebut','Pre-debut: easy smile','Easy','Stand relaxed, weight on one leg, thumbs in your front pockets, and give your natural smile.','A relaxed opener to warm her up before the posed shots.',[{la:'pocket',ra:'pocket',rl:'pop',hd:5}]],
+['predebut','Pre-debut: hair flip','Medium','Flip your hair to one side and laugh while the photographer shoots.','Shoot a burst and catch the hair mid-air.',[{ra:'hair',ll:[-6,-20],rl:[16,-6],hd:10}]],
+['predebut','Pre-debut: sitting on the floor','Easy','Sit on the floor, one knee up, arm resting on it, and tilt your head.','Casual and youthful; great with sneakers.',[{x:50,hy:88,ll:[86,92],rl:[140,20],la:[-20,-40],ra:[40,60],lean:-4,hd:8}]],
+['predebut','Pre-debut: walking laugh','Easy','Walk toward the camera, look down, and laugh like a friend just said something funny.','Use continuous shooting while she walks.',[{ll:'step',rl:'step',la:[-12,-6],ra:[18,10],hd:12}]],
+['predebut','Pre-debut: chin on knees','Easy','Sit on a stool, pull one knee up, and rest your chin on it.','Cute and playful; keep the shoulders relaxed.',[{x:52,hy:64,ll:[88,2],rl:[150,-20],lean:20,ra:[60,150],la:[40,60],hd:6}],['stool']],
+['predebut','Pre-debut: looking over sunglasses','Easy','Lower your sunglasses a little and peek over them at the camera.','Fun and confident; a favourite for social media.',[{ra:'face',la:'hip',rl:'pop',hd:-4}]],
+['predebut','Pre-debut: wall lean','Easy','Lean a shoulder on the wall, cross your feet, and smile over to the camera.','Keep the body angled, not flat on the wall.',[{x:56,lean:8,ra:[20,10],la:'pocket',rl:'cross'}],['wall:67']],
+['predebut','Pre-debut: jump for joy','Medium','On three, jump with both arms up and a big laugh!','Fast shutter and a burst; count out loud.',[{hy:40,ll:'jump',rl:'jump',la:'up',ra:'up'}]],
+['debut','Debut: gown pool sit','Easy','Sit on the floor with your legs folded to one side and spread the gown in a circle around you. Hands softly on your lap.','Shoot from a little above so the gown looks like a flower.',[{x:56,hy:88,ll:[86,92],rl:[80,95],lean:-4,ra:[30,50],la:[20,40],hd:6}]],
+['debut','Debut: lying on the gown','Medium','Lie on your back with the gown fanned out and your hair spread around you. Look up at the camera.','Photographer shoots from directly above on a stool or ladder.',[{x:60,hy:84,lean:90,ll:[-90,-90],rl:[-86,-92],ra:[130,160],la:[60,40],hd:-10}]],
+['debut','Debut: kneeling with bouquet','Easy','Kneel on the floor with the gown around you and hold the bouquet close to your chest.','Sit back on the heels for a softer, shorter line.',[{x:58,hy:70,ll:[2,-92],rl:[6,-90],ra:'hold',la:'hold',hd:6}]],
+['debut','Debut: leaning on one hand','Easy','Sit on the floor with legs to one side, lean on one hand, and tilt your head toward the camera.','Keep the supporting arm slightly bent, not locked.',[{x:56,hy:88,ll:[86,92],rl:[80,95],lean:-18,la:[-30,-10],ra:[30,50],hd:10}]],
+['predebut','Pre-debut: criss-cross sit','Easy','Sit criss-cross on the floor, hands resting on your knees, and lean slightly forward with a big smile.','Shoot from her eye level, crouching down.',[{x:60,hy:88,ll:'cc',rl:'cc',la:'knee',ra:'knee',lean:6}]],
+['predebut','Pre-debut: lying on stomach','Easy','Lie on your stomach, chin resting on your hands, feet up and crossed behind you.','Photographer lies low too, at her eye level.',[{x:44,hy:84,lean:90,ll:[-90,-90],rl:[-100,170],ra:[150,-150],la:[150,-160],hd:-60}]],
+['predebut','Pre-debut: lean back on hands','Easy','Sit with legs stretched out and crossed at the ankles, lean back on both hands, and tilt your face to the light.','Relaxed and confident; keep the elbows slightly bent.',[{x:50,hy:88,ll:[86,92],rl:[84,94],lean:-25,la:[-40,-20],ra:[-30,-10],hd:-6}]],
+['predebut','Pre-debut: side sit with sneakers','Easy','Sit with both legs bent to one side, one hand on the floor, and smile over your shoulder at the camera.','Show off the sneakers; point the toes slightly.',[{x:56,hy:88,ll:[86,92],rl:[80,95],lean:-12,la:[-30,-10],ra:[30,50],hd:10,f:-1}]],
+['gp','Grandparents: standing together','Easy','Grandparents stand in the middle, parents on each side, kids in front. Everyone leans in close with hands on shoulders.','Put the kids in front of the taller adults so no face is hidden.',[{x:20,s:.78,ra:[25,10]},{x:46,s:.74},{x:72,s:.7},{x:98,s:.74,la:[-25,-10]},{x:36,s:.5},{x:84,s:.42}]],
+['gp','Grandparents: all on the sofa','Easy','Everyone sits on the sofa: grandparents in the middle, parents at the ends, each kid on a grandparent\'s lap.','Sit forward on the cushion so nobody sinks back.',[{x:20,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:46,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:74,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:100,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:46,s:.42,hy:60,ll:[-30,0],rl:[30,0],la:'up'},{x:74,s:.38,hy:60,ll:[-30,0],rl:[30,0]}],['sofa']],
+['gp','Grandparents: sofa and floor','Easy','Grandparents sit on the sofa, parents sit on the floor in front of them, and the kids sit between the parents.','Shoot from low so the floor and sofa rows both show.',[{x:42,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:78,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:22,s:.72,hy:90,ll:[80,90],rl:[86,92],lean:8},{x:98,s:.72,hy:90,ll:[-80,-90],rl:[-86,-92],lean:-8},{x:50,s:.42,hy:90,ll:'cc',rl:'cc'},{x:70,s:.38,hy:90,ll:'cc',rl:'cc'}],['sofa']],
+['gp','Grandparents: sofa with parents behind','Easy','Grandparents sit on the sofa with the kids between them. Mom and Dad stand behind the sofa and rest their hands on the grandparents\' shoulders.','Parents lean in slightly so their faces stay close to the group.',[{x:44,s:.78,hy:46,ll:[-4,-2],rl:[4,2],ra:[30,10]},{x:76,s:.74,hy:46,ll:[-4,-2],rl:[4,2],la:[-30,-10]},{x:28,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:92,s:.7,hy:66,ll:[-30,0],rl:[30,0]},{x:52,s:.44,hy:66,ll:[-30,0],rl:[30,0]},{x:68,s:.4,hy:66,ll:[-30,0],rl:[30,0]}],['sofa']]
+].map((p,i)=>({no:i+1,c:p[0],n:p[1],d:p[2],say:p[3],tip:p[4],f:p[5],pr:p[6]||[],id:p[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')})).filter(p=>!HIDE.includes(p.no));
+
+const SUBJ={gp:'a Filipino extended family of six: grandmother in her late 60s with short silver hair in a cream blouse and beige slacks, grandfather in his early 70s in a white polo shirt and navy trousers, mom in a beige ribbed midi dress, dad in a navy button-down shirt and beige chinos, their 6-year-old son in a navy polo and beige shorts, and their 4-year-old daughter in a navy dress with a beige bow',predebut:'a young Filipina woman having her pre-debut photoshoot, wearing a fitted white top, light-wash high-waist jeans and white sneakers, hair in soft loose waves, natural makeup',debut:'a young Filipina woman, a debutante at her debut celebration, wearing an elegant blush-pink ball gown with a full tulle skirt and a small silver tiara, hair in soft curls',mom:'a Filipina mother in her early 30s with long wavy brown hair, wearing a beige ribbed midi dress and nude heels',dad:'a Filipino father in his mid-30s with short black hair, wearing a navy button-down shirt with rolled sleeves, beige chinos and white sneakers',md:'a Filipino mom and dad in their 30s, she in a beige ribbed midi dress, he in a navy button-down shirt and beige chinos',f3:'a Filipino family of three: mom in a beige ribbed midi dress, dad in a navy button-down shirt and beige chinos, and their 6-year-old son in a navy polo and beige shorts',f4:'a Filipino family of four: mom in a beige ribbed midi dress, dad in a navy button-down shirt and beige chinos, their 6-year-old son in a navy polo and beige shorts, and their 4-year-old daughter in a navy dress with a beige bow',mk:'a Filipina mother in a beige ribbed midi dress and her 4-year-old daughter in a navy dress with a beige bow',dk:'a Filipino father in a navy button-down shirt and beige chinos with his 6-year-old son in a navy polo and his 4-year-old daughter in a navy dress',women:'a Filipina woman in her mid-20s in a simple fitted dress',men:'a Filipino man in his late 20s in a fitted shirt and chinos',couples:'a Filipino couple in their late 20s in coordinated neutral outfits',family:'a Filipino family: mother, father and a 5-year-old child in coordinated outfits',kids:'a cheerful 6-year-old Filipino child in casual clothes',grad:'a Filipino college graduate in a black toga and graduation cap',mat:'a pregnant Filipina woman in her third trimester wearing a fitted long dress',corp:'a Filipino professional in their 30s in business attire',group:'a group of four Filipino friends in their 20s in coordinated casual outfits'};
+const PD={
+'grandparents-sofa-with-parents-behind':['grandparents sitting at each end of a cream three-seater sofa with the son and daughter sitting between them, mom and dad standing behind the sofa with their hands resting on the grandparents\' shoulders, everyone smiling at the camera, all six faces clearly visible'],
+'grandparents-standing-together':['standing close together, grandparents in the middle, mom and dad on each side, the son and daughter in front, adults with hands on the kids\' shoulders, everyone leaning in and smiling at the camera, all six faces clearly visible'],
+'grandparents-all-on-the-sofa':['all sitting on a cream three-seater sofa, grandparents in the middle, mom and dad at each end, the son sitting on grandfather\'s lap and the daughter on grandmother\'s lap, everyone smiling at the camera, all six faces clearly visible'],
+'grandparents-sofa-and-floor':['grandparents sitting together on a cream sofa, mom and dad sitting on the floor in front of the sofa, the son and daughter sitting cross-legged on the floor between their parents, everyone leaning in and smiling, low camera angle, all six faces clearly visible'],
+'pre-debut-criss-cross-sit':['sitting criss-cross on the floor, hands resting on her knees, leaning slightly forward with a big smile, shot at her eye level'],
+'pre-debut-lying-on-stomach':['lying on her stomach on the floor, chin resting on her hands, feet up and crossed behind her, playful smile at the camera, low camera angle at her eye level'],
+'pre-debut-lean-back-on-hands':['sitting on the floor with legs stretched out and crossed at the ankles, leaning back on both hands, face tilted up toward the light, relaxed smile'],
+'pre-debut-side-sit-with-sneakers':['sitting on the floor with both legs bent to one side, one hand on the floor, smiling over her shoulder at the camera, white sneakers visible'],
+'debut-gown-pool-sit':['sitting on the floor with legs folded to one side, the gown spread in a full circle around her, hands resting softly on her lap, gentle smile, shot from slightly above'],
+'debut-lying-on-the-gown':['lying on her back on the floor with the gown fanned out around her and her hair spread out, looking up at the camera with a soft smile, overhead top-down shot'],
+'debut-kneeling-with-bouquet':['kneeling on the floor sitting back on her heels with the gown pooled around her, holding a bouquet of pink roses close to her chest, soft smile'],
+'debut-leaning-on-one-hand':['sitting on the floor with legs to one side, leaning on one hand, the gown spread around her, head tilted toward the camera, smiling'],
+'pre-debut-easy-smile':['standing relaxed with weight on one leg, thumbs hooked in her front jean pockets, natural friendly smile'],
+'pre-debut-hair-flip':['flipping her long hair to one side mid-motion, laughing, hair caught in the air'],
+'pre-debut-sitting-on-the-floor':['sitting on the floor with one knee up and her arm resting on it, the other hand on the floor, head tilted, smiling at the camera'],
+'pre-debut-walking-laugh':['walking toward the camera mid-stride, looking down and laughing naturally, candid'],
+'pre-debut-chin-on-knees':['sitting on a wooden stool with one knee pulled up, chin resting on her knee, arms wrapped around her leg, playful smile'],
+'pre-debut-looking-over-sunglasses':['lowering her sunglasses slightly with one hand and peeking over them at the camera, other hand on her hip, confident smile'],
+'pre-debut-wall-lean':['leaning one shoulder on a plain wall, feet crossed, body angled, smiling over at the camera'],
+'pre-debut-jump-for-joy':['jumping in the air with both arms up, knees bent, laughing, frozen mid-air'],
+'debut-gown-spread':['standing tall, holding her skirt slightly out at both sides, chin up, proud smile, low camera angle'],
+'debut-tiara-touch':['lightly touching her tiara with one hand, elbow raised away from her face, soft dreamy smile'],
+'debut-bouquet-hold':['holding a bouquet of pink roses with both hands at waist height, smiling at the camera'],
+'debut-look-back':['back turned to the camera showing the back of the gown and her hairstyle, looking back over her shoulder with a smile'],
+'debut-seated-with-gown':['sitting gracefully on an elegant white chair, the gown spread around her pooling on the floor, hands resting on her lap'],
+'debut-gown-twirl':['spinning so her gown flares out wide, arms slightly open, laughing, motion in the tulle skirt'],
+'debut-father-daughter-dance':['slow dancing with her father in a white barong tagalog, her hand on his shoulder and the other in his hand, both smiling, side view'],
+'debut-dreamy-look-up':['hands softly clasped near her chest, looking up as if making a wish, soft hopeful expression'],
+'mom-hand-on-heart':['standing at an angle with weight on the back leg, one hand resting softly on her chest, gentle smile'],
+'mom-seated-elegance':['sitting tall on a wooden stool, ankles crossed, hands resting on her lap, head tilted slightly'],
+'mom-candid-laugh':['looking down and laughing, one hand raised lightly near her face, candid moment'],
+'dad-relaxed-lean':['leaning his back against a plain wall, hands in pockets, one ankle crossed over the other, easy smile'],
+'dad-watch-check':['checking his wristwatch and glancing off to the side, candid moment'],
+'dad-seated-ankle-on-knee':['sitting on a wooden stool with one ankle resting on the opposite knee, hands relaxed, confident smile'],
+'mom-dad-side-hug':['standing side by side, he has one arm around her shoulders, her hand rests on his chest, heads leaning together, smiling at the camera'],
+'mom-dad-forehead-kiss':['he gently kisses her forehead while she closes her eyes and smiles, her hand on his waist'],
+'mom-dad-back-to-back':['standing back to back with arms folded, both smiling at the camera over their shoulders'],
+'family-of-3-kneeling-hug':['both parents kneeling on each side hugging the son in the middle, cheeks together, everyone smiling'],
+'family-of-3-kid-on-hip':['dad holding the son on his hip, mom leaning in close, all three heads touching, warm smiles'],
+'family-of-3-piggyback':['dad giving the son a piggyback ride while mom walks beside them laughing, mid-stride toward the camera'],
+'family-of-4-classic-stagger':['parents standing behind with hands on the kids\' shoulders, son and daughter in front, everyone leaning in and smiling'],
+'family-of-4-floor-cuddle':['all four sitting close together on the floor, kids on the parents\' laps, heads together, laughing, shot from low eye level'],
+'family-of-4-walking-line':['walking toward the camera in a line holding hands, kids in the middle, parents swinging the kids up, mid-stride'],
+'mom-kid-nose-to-nose':['mom kneeling and touching noses with her daughter, both giggling'],
+'mom-kid-lap-hug':['mom sitting on the floor with her daughter on her lap hugging her neck, mom looking at the daughter, daughter smiling at the camera'],
+'mom-kid-spin-around':['mom holding her daughter\'s hands and spinning her around, daughter\'s feet off the ground, both laughing, motion in the dress'],
+'dad-kids-shoulder-and-hand':['dad carrying the son on his shoulders while holding the daughter\'s hand, everyone laughing'],
+'dad-kids-double-carry':['dad holding the son in one arm and the daughter in the other, kids hugging his neck, all smiling at the camera'],
+'dad-kids-floor-play':['dad sitting on the floor with the kids climbing on his back and shoulders, everyone laughing, candid'],
+'classic-s-curve':['standing with weight on the back leg, front knee bent inward, one hand resting lightly on her waist, body angled 45 degrees, soft smile'],
+'over-the-shoulder-look':['body turned away from the camera, looking back over her shoulder, chin slightly down'],
+'hair-in-motion':['running her fingers through her hair, elbow raised away from her face, relaxed expression, slight motion in the hair'],
+'slow-walk':['walking slowly toward the camera, one foot crossing in front of the other, arms swinging naturally, mid-stride'],
+'chin-on-hand':['sitting tall at the edge of a wooden stool, leaning forward slightly, chin resting lightly on one hand, other hand on her knee'],
+'wall-lean':['leaning one shoulder against a plain wall, outside foot crossed over, body angled to the camera, one hand on her hip'],
+'hug-your-knees':['sitting on the floor hugging her knees to her chest, head tilted toward the camera, warm smile'],
+'folded-arms':['standing tall, feet shoulder-width apart, arms loosely folded across his chest, confident relaxed expression'],
+'pockets-and-weight-shift':['hands in his pockets with thumbs out, weight shifted onto one leg, relaxed half-smile'],
+'jacket-button':['wearing a suit, buttoning his jacket with both hands, looking just past the camera, candid moment'],
+'elbows-on-knees':['sitting forward on a stool, elbows on his knees, hands loosely clasped, looking at the camera, low camera angle'],
+'the-walk-by':['walking past the camera mid-stride, one hand in his pocket, looking off to the side'],
+'wall-lean-knee-up':['leaning his back against a plain wall, one knee bent with that foot flat against the wall, hands in pockets, chin level'],
+'forehead-touch':['facing each other, eyes closed, foreheads gently touching, his hand on her waist, her hand on his chest'],
+'back-hug':['he stands behind her with his arms wrapped around her waist, chin near her shoulder, she holds his hands, both smiling'],
+'hand-in-hand-walk':['walking hand in hand toward the camera, laughing and looking at each other, mid-stride'],
+'the-almost-kiss':['leaning in toward each other, lips almost touching but not kissing, eyes closed, his hand on her waist'],
+'the-twirl':['he holds her hand high and spins her under his arm, her dress and hair in motion, both laughing'],
+'side-by-side-sit':['sitting close together on a picnic blanket on the floor, heads leaning toward each other, laughing'],
+'stagger-line-up':['parents standing on each side slightly behind, child in front and center, everyone leaning in shoulder to shoulder, smiling at the camera'],
+'shoulder-ride':['father carrying the child on his shoulders, holding the child\'s feet, mother beside them, everyone laughing'],
+'family-walk':['walking toward the camera holding hands with the child in the middle, parents swinging the child up mid-step'],
+'superman-lift':['father holding the child flat like a flying superhero, child arms stretched forward, mother laughing beside them'],
+'floor-cuddle':['parents sitting on the floor with the child sitting cross-legged between them, everyone leaning in close, shot from low eye level'],
+'jump-for-joy':['jumping high in the air with both arms up and knees bent, huge smile, frozen mid-air'],
+'peekaboo':['hands just pulling away from the face in a peekaboo moment, big surprised laugh'],
+'criss-cross-sit':['sitting cross-legged on the floor with hands on knees, holding a small teddy bear in the lap, big smile'],
+'secret-whisper':['one child whispering into the other child\'s ear, the listener giggling',' two Filipino siblings, ages 5 and 7, in matching casual outfits'],
+'big-bear-hug':['hugging himself tightly in a big bear hug, eyes squeezed shut, giggling'],
+'proud-diploma':['holding a diploma with both hands at waist height, chin up, big proud smile, weight on one leg'],
+'cap-toss':['tossing the graduation cap into the air and looking up at it, joyful expression'],
+'look-back-at-school':['walking away holding the diploma, looking back over the shoulder at the camera, school gate softly blurred behind'],
+'with-proud-parents':['standing in the middle holding a diploma, mother and father on each side with arms around the graduate, all smiling',' a Filipino college graduate in a black toga and cap with both parents in formal wear'],
+'seated-with-books':['sitting on a stool with a stack of books and a diploma on the lap, ankles crossed, relaxed smile'],
+'bump-cradle':['standing side-on to the camera, one hand under the baby bump and one on top, looking down softly at the bump'],
+'kiss-the-bump':['partner kneeling and gently kissing the baby bump while she rests a hand on his head, side view',' a pregnant Filipina woman in a long fitted dress and her husband in a white shirt'],
+'hands-on-bump':['facing the camera at a slight angle with both hands resting on the baby bump, fingers relaxed, gentle smile'],
+'seated-glow':['sitting on a stool by window light, one hand on the bump, looking down at it, peaceful expression'],
+'lean-in-headshot':['head-and-shoulders headshot, leaning slightly toward the camera, forehead forward and chin slightly down, soft closed-mouth smile'],
+'confident-fold':['arms loosely folded, body turned 30 degrees away with face toward the camera, weight on one leg, smiling eyes'],
+'desk-presence':['sitting at a clean office desk, leaning in slightly with forearms resting on the table, confident smile'],
+'notebook-hold':['holding a notebook against the chest with one arm, other arm relaxed, standing at a slight angle'],
+'team-stagger':['standing in a loose staggered row angled toward the center, each with a different arm pose (hand on hip, arms folded, hands in pockets)',' a team of three Filipino professionals in business attire'],
+'height-stagger':['standing close in a row with the tallest in the middle, shoulders overlapping, leaning toward the center, smiling'],
+'arm-in-arm-row':['standing in a row with arms around each other\'s shoulders, heads leaning in, laughing'],
+'group-jump':['jumping together in the air with arms up and knees bent, frozen mid-air, big smiles'],
+'walk-toward-camera':['walking slowly toward the camera together, chatting and laughing, mid-stride']};
+const fname=p=>String(p.no).padStart(2,'0')+'-'+p.id+'.jpg';
+const prompt=p=>{const d=PD[p.id]||[p.say],one=p.f.length===1&&!d[1];const shot=p.id==='lean-in-headshot'?'':p.id==='debut-lying-on-the-gown'?'Overhead full-body ':p.id==='pre-debut-lying-on-stomach'?'Low-angle full-body ':'Full-body ';return `${shot}photorealistic studio photo of ${d[1]?d[1].trim():SUBJ[p.c]} (fictional ${one?'model':'models'}), ${d[0]}. Clean light-grey seamless studio backdrop, soft key light with gentle fill, 85mm lens, sharp focus, natural skin texture, vertical 4:5.`};
+const BUILT={'back-hug':1,'big-bear-hug':1,'chin-on-hand':1,'classic-s-curve':1,'criss-cross-sit':1,'dad-kids-double-carry':1,'dad-kids-floor-play':1,'dad-kids-shoulder-and-hand':1,'dad-relaxed-lean':1,'dad-seated-ankle-on-knee':1,'dad-watch-check':1,'debut-bouquet-hold':1,'debut-dreamy-look-up':1,'debut-father-daughter-dance':1,'debut-gown-pool-sit':1,'debut-gown-spread':1,'debut-gown-twirl':1,'debut-kneeling-with-bouquet':1,'debut-leaning-on-one-hand':1,'debut-look-back':1,'debut-lying-on-the-gown':1,'debut-seated-with-gown':1,'debut-tiara-touch':1,'elbows-on-knees':1,'family-of-3-kid-on-hip':1,'family-of-3-kneeling-hug':1,'family-of-3-piggyback':1,'family-of-4-classic-stagger':1,'family-of-4-floor-cuddle':1,'family-of-4-walking-line':1,'family-walk':1,'floor-cuddle':1,'folded-arms':1,'forehead-touch':1,'grandparents-all-on-the-sofa':1,'grandparents-sofa-and-floor':1,'grandparents-sofa-with-parents-behind':1,'grandparents-standing-together':1,'hair-in-motion':1,'hand-in-hand-walk':1,'hands-on-bump':1,'hug-your-knees':1,'jacket-button':1,'jump-for-joy':1,'kiss-the-bump':1,'mom-candid-laugh':1,'mom-dad-back-to-back':1,'mom-dad-forehead-kiss':1,'mom-dad-side-hug':1,'mom-hand-on-heart':1,'mom-kid-lap-hug':1,'mom-kid-nose-to-nose':1,'mom-kid-spin-around':1,'mom-seated-elegance':1,'over-the-shoulder-look':1,'peekaboo':1,'pockets-and-weight-shift':1,'pre-debut-chin-on-knees':1,'pre-debut-criss-cross-sit':1,'pre-debut-easy-smile':1,'pre-debut-hair-flip':1,'pre-debut-jump-for-joy':1,'pre-debut-lean-back-on-hands':1,'pre-debut-looking-over-sunglasses':1,'pre-debut-lying-on-stomach':1,'pre-debut-side-sit-with-sneakers':1,'pre-debut-sitting-on-the-floor':1,'pre-debut-walking-laugh':1,'pre-debut-wall-lean':1,'seated-glow':1,'secret-whisper':1,'shoulder-ride':1,'side-by-side-sit':1,'slow-walk':1,'stagger-line-up':1,'superman-lift':1,'the-almost-kiss':1,'the-twirl':1,'the-walk-by':1,'wall-lean-knee-up':1};
+let photos={},lb={},shared={},sdb=null,assets=null,capsReady=false,liveOK=false;
+const dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('pp-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const tx=(mode,fn)=>dbp.then(d=>new Promise((res,rej)=>{const t=d.transaction('p',mode),q=fn(t.objectStore('p'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+async function shrink(file){const b=await createImageBitmap(file),sc=Math.min(1,1200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*sc);c.height=Math.round(b.height*sc);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+const rad=d=>d*Math.PI/180,sin=a=>Math.sin(rad(a)),cos=a=>Math.cos(rad(a));
+const ln=(...ps)=>'M'+ps.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+const lim=(v,t,side)=>Array.isArray(v)?v:(side<0?t[v].map(x=>-x):t[v]);
+function fig(o,k){
+  const s=o.s||1,x=o.x??60,lean=o.lean||0,hd=o.hd||0,hy=o.hy??(92-42*s);
+  const N=[x+28*s*sin(lean),hy-28*s*cos(lean)],C=[N[0]+10*s*sin(lean+hd),N[1]-10*s*cos(lean+hd)];
+  const w=4*s,SL=[N[0]-w*cos(lean),N[1]-w*sin(lean)],SR=[N[0]+w*cos(lean),N[1]+w*sin(lean)],HL=[x-3*s,hy],HR=[x+3*s,hy];
+  const pt=(p,l,a)=>[p[0]+l*sin(a),p[1]+l*cos(a)];
+  let d=ln([x,hy],N)+ln(SL,SR)+ln(HL,HR);
+  for(const side of[-1,1]){
+    const a=lim(side<0?(o.la||'down'):(o.ra||'down'),R,side),sp=side<0?SL:SR,e=pt(sp,15*s,a[0]);d+=ln(sp,e,pt(e,14*s,a[1]));
+    const g=lim(side<0?(o.ll||'stand'):(o.rl||'stand'),L,side),hp=side<0?HL:HR,kn=pt(hp,21*s,g[0]);d+=ln(hp,kn,pt(kn,21*s,g[1]));
+  }
+  if(o.b){const m=[(x+N[0])/2+2*s,(hy+N[1])/2+2*s];d+=`M${m[0].toFixed(1)} ${(m[1]-6*s).toFixed(1)}a${6*s} ${6*s} 0 0 1 0 ${12*s}`}
+  if(o.f)d+=ln([C[0]+o.f*7*s,C[1]],[C[0]+o.f*10*s,C[1]+1.5*s]);
+  const sw=Math.max(2.3,3*s).toFixed(1);
+  return `<path class="p k${k}" stroke-width="${sw}" d="${d}"/><circle class="p hd k${k}" stroke-width="${sw}" cx="${C[0].toFixed(1)}" cy="${C[1].toFixed(1)}" r="${(7*s).toFixed(1)}"/>`;
+}
+function draw(p){
+  let o='<line class="gnd" x1="6" y1="93.5" x2="114" y2="93.5"/>';
+  for(const pr of p.pr){const[t,v]=pr.split(':');const f0=p.f[0],hy=f0.hy??50,x=f0.x??60;
+    if(t==='stool')o+=`<rect class="prop" x="${x-9}" y="${hy+3}" width="16" height="${90-hy}" rx="2"/>`;
+    if(t==='wall')o+=`<line class="prop" x1="${v}" y1="-6" x2="${v}" y2="93" style="stroke-width:3"/>`;
+    if(t==='sofa')o+=`<path class="prop" d="M6 92V62H114V92M6 70H114M12 62V44H108V62" style="stroke-width:2.2"/>`;
+    if(t==='table')o+=`<path class="prop" d="M60 60H114M68 60V93M106 60V93" style="stroke-width:2.4"/>`;}
+  const k=p.f.length>1?[2,1,0,3]:[0];
+  return `<svg viewBox="0 -14 120 110" role="img" aria-label="Sketch of ${p.n} pose">${o}${p.f.map((f,i)=>fig(f,k[i]??0)).join('')}</svg>`;
+}
+
+let st={fav:[],name:'',type:'',notes:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem('pp.v1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('pp.v1',JSON.stringify(st))}catch(e){}};
+let cat='home',q='',open=-1,shown=[];
+const $=s=>document.querySelector(s);
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const isFav=id=>st.fav.includes(id);
+function toggle(id){st.fav=isFav(id)?st.fav.filter(x=>x!==id):[...st.fav,id];save();renderAll()}
+const people=p=>p.f.length===1?'1 person':p.f.length+' people';
+
+function renderChips(){
+  const cs=[['home','Home',0],['all','All',P.length],...Object.entries(CATS).map(([k,v])=>[k,v,P.filter(p=>p.c===k).length]).filter(c=>c[2])];
+  $('#chips').innerHTML=cs.map(([k,v,n])=>`<button class="chip${k===cat?' on':''}" data-c="${k}" role="tab" aria-selected="${k===cat}">${n?v+' · '+n:v}</button>`).join('');
+}
+function renderHome(){
+  shown=[];
+  const cats=Object.entries(CATS).map(([k,v])=>[k,v,P.filter(p=>p.c===k)]).filter(c=>c[2].length);
+  $('#grid').innerHTML='<p class="hint">Choose a category</p>'+cats.map(([k,v,ps])=>{const p=ps[0];return `<button class="cat" data-c="${k}">${vis(p)}<span class="ct"><b>${v}</b><small>${ps.length} poses</small></span></button>`}).join('');
+}
+function renderGrid(){
+  if(cat==='home'&&!q.trim())return renderHome();
+  const t=q.trim().toLowerCase();
+  shown=P.map((p,i)=>i).filter(i=>{const p=P[i];return(cat==='all'||cat==='home'||p.c===cat)&&(!t||(p.n+' '+CATS[p.c]+' '+p.say+' '+p.tip+' '+people(p)).toLowerCase().includes(t))});
+  $('#grid').innerHTML=shown.length?shown.map(i=>{const p=P[i];return `<div class="card" data-i="${i}" role="button" tabindex="0" aria-label="${p.n}">${vis(p)}<b>${p.n}</b><small>${CATS[p.c]} · ${p.d}</small><button class="heart${isFav(p.id)?' on':''}" data-h="${p.id}" aria-label="${isFav(p.id)?'Remove from':'Add to'} my list">${HEART}</button></div>`}).join(''):'<p class="empty">No poses match that search. Try "seated", "walk" or "couple".</p>';
+}
+function msgText(){
+  const picks=st.fav.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+  return `Hi! Here are my pose picks for my photo session.\n${st.name?'Name: '+st.name+'\n':''}${st.type?'Session: '+st.type+'\n':''}\n${picks.map((p,i)=>`${i+1}. ${p.n} (${CATS[p.c]})`).join('\n')||'(no poses picked yet)'}${st.notes?'\n\nNotes: '+st.notes:''}\n\nPicked with MyCamShop Studio Posing Playbook`;
+}
+function renderList(){
+  const picks=st.fav.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+  $('#list').innerHTML=picks.length?picks.map((p,i)=>`<div class="row">${vis(p)}<div class="nm"><b>${i+1}. ${p.n}</b><small>${CATS[p.c]} · ${people(p)}</small></div><button class="ib" data-up="${i}" aria-label="Move up"${i?'':' disabled'}>↑</button><button class="ib" data-rm="${p.id}" aria-label="Remove">×</button></div>`).join(''):'<p class="empty">No poses yet. Tap the heart on any pose to add it here.</p>';
+  $('#msg').textContent=msgText();
+  const b=$('#bdg');b.hidden=!picks.length;b.textContent=picks.length;
+}
+function renderSheet(){
+  if(open<0)return;const p=P[open],f=isFav(p.id),pos=shown.indexOf(open);
+  $('#sheet').innerHTML=`<div class="grab"></div><div class="big">${url(p.id)?`<img src="${url(p.id)}" alt="Reference photo for ${p.n}">`:draw(p)}</div><h2 id="sname">${p.n}</h2><div class="meta"><span>${CATS[p.c]}</span><span>${p.d}</span><span>${people(p)}</span></div><div class="blk say"><h3>How to do it</h3><p>${p.say}</p></div><div class="blk"><h3>Pro tip</h3><p>${p.tip}</p></div>${canPhoto()?`<div class="blk"><h3>Reference photo</h3><div class="pbtns"><label class="btn alt">${url(p.id)?'Change photo':'Add photo'}<input type="file" accept="image/*" id="pf" hidden></label>${shared[p.id]||photos[p.id]?'<button class="btn alt" id="prm">Remove photo</button>':''}</div><p class="note" id="pnote" aria-live="polite">${capsReady&&!assets?'':(assets?'Photos you add here are shared with everyone you share this app with.':'Saved on this phone only.')}</p></div>`:'<p class="note" id="pnote"></p>'}<div class="blk"><h3>Seedream prompt</h3><p class="fn">Save the photo as <b id="fnm"></b></p><pre class="msg" id="pr"></pre><div class="pbtns"><button class="btn alt" id="cpr">Copy prompt</button><button class="btn alt" id="cfn">Copy file name</button></div></div><div class="acts"><button class="ib" id="prev" aria-label="Previous pose"${pos>0?'':' disabled'}>‹</button><button class="btn ${f?'alt':'red'}" id="fav">${f?'In my list ✓  (tap to remove)':'Add to my list'}</button><button class="ib" id="next" aria-label="Next pose"${pos>-1&&pos<shown.length-1?'':' disabled'}>›</button></div><button class="btn alt" id="close" style="width:100%;margin-top:10px">Close</button>`;
+  $('#pr').textContent=prompt(p);$('#fnm').textContent=fname(p);
+}
+function url(id){return shared[id]?'/_blob/'+shared[id]:photos[id]||(BUILT[id]?'photos/'+fname(P.find(p=>p.id===id)):'')}
+function canPhoto(){return false}
+function vis(p){return url(p.id)?`<img src="${url(p.id)}" alt="${p.n}">`:draw(p)}
+function banner(){const loc=Object.keys(lb).filter(id=>!shared[id]),b=$('#mig');if(!b)return;b.hidden=!(assets&&sdb&&liveOK&&loc.length);if(!b.hidden)$('#migt').textContent=loc.length+(loc.length>1?' photos are':' photo is')+' saved on this phone only. Upload them so your photographer sees them too.'}
+function renderAll(){renderGrid();renderList();renderSheet()}
+function openSheet(i){open=i;renderSheet();$('#scrim').classList.add('on');$('#scrim').setAttribute('aria-hidden','false');$('#fav').focus()}
+function closeSheet(){open=-1;$('#scrim').classList.remove('on');$('#scrim').setAttribute('aria-hidden','true')}
+function step(d){const pos=shown.indexOf(open),n=shown[pos+d];if(n!==undefined){open=n;renderSheet()}}
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.v===v));$('.top').style.display=v==='poses'?'':'none';scrollTo(0,0)}
+
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderChips();renderGrid()});
+$('#q').addEventListener('input',e=>{q=e.target.value;renderGrid()});
+$('#grid').addEventListener('click',e=>{const ct=e.target.closest('.cat');if(ct){cat=ct.dataset.c;renderChips();renderGrid();scrollTo(0,0);const on=document.querySelector('.chip.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});return}const h=e.target.closest('[data-h]');if(h){toggle(h.dataset.h);return}const c=e.target.closest('[data-i]');if(c)openSheet(+c.dataset.i)});
+$('#grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(+c.dataset.i)}});
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim'||e.target.id==='close')closeSheet();else if(e.target.id==='fav')toggle(P[open].id);else if(e.target.id==='prev')step(-1);else if(e.target.id==='next')step(1)});
+$('#scrim').addEventListener('click',async e=>{const n=()=>$('#pnote');
+  if(e.target.id==='cfn'){const t=fname(P[open]);try{navigator.clipboard.writeText(t).then(()=>{n().textContent='File name copied: '+t},()=>{n().textContent='Press and hold the file name to copy it.'})}catch(x){n().textContent='Press and hold the file name to copy it.'}}
+  if(e.target.id==='cpr'){try{navigator.clipboard.writeText(prompt(P[open])).then(()=>{n().textContent='Prompt copied. Paste it into Seedream.'},()=>{n().textContent='Press and hold the prompt to copy it.'})}catch(x){n().textContent='Press and hold the prompt to copy it.'}}
+  if(e.target.id==='prm'){const id=P[open].id;
+    if(shared[id]&&sdb){const old=shared[id];n().textContent='Removing…';try{await sdb.doc('photos/'+id).delete();if(assets)assets.delete(old).catch(()=>{})}catch(x){n().textContent='Could not remove it. Check your connection and try again.';return}}
+    dropLocal(id);renderAll();banner()}});
+function dropLocal(id){tx('readwrite',s=>s.delete(id)).catch(()=>{});if(photos[id])URL.revokeObjectURL(photos[id]);delete photos[id];delete lb[id]}
+async function share(id,blob){const old=shared[id],r=await assets.upload(blob);await sdb.doc('photos/'+id).set({pose:id,asset:r.id,at:Date.now()});shared[id]=r.id;if(old&&old!==r.id)assets.delete(old).catch(()=>{});dropLocal(id)}
+$('#scrim').addEventListener('change',async e=>{if(e.target.id!=='pf'||!e.target.files[0])return;const id=P[open].id,n=$('#pnote');n.textContent='Saving photo…';
+  let blob;try{blob=await shrink(e.target.files[0])}catch(x){n.textContent='Could not read that image. Try a JPEG or PNG.';return}
+  if(assets&&sdb){try{await share(id,blob);renderAll();banner();$('#pnote').textContent='Saved and shared.';return}catch(x){n.textContent='Upload failed, so it is saved on this phone only for now.'}}
+  if(photos[id])URL.revokeObjectURL(photos[id]);photos[id]=URL.createObjectURL(blob);lb[id]=blob;renderAll();banner();tx('readwrite',s=>s.put({id,blob})).catch(()=>{})});
+tx('readonly',s=>s.getAll()).then(rows=>{for(const r of rows||[]){photos[r.id]=URL.createObjectURL(r.blob);lb[r.id]=r.blob}if(rows&&rows.length){renderAll();banner()}}).catch(()=>{});
+$('#migb').addEventListener('click',async e=>{const ids=Object.keys(lb).filter(id=>!shared[id]);e.target.disabled=true;let ok=0;
+  for(const id of ids){$('#migt').textContent='Uploading '+(ok+1)+' of '+ids.length+'…';try{await share(id,lb[id]);ok++}catch(x){$('#migt').textContent='Upload stopped. Check your connection and tap again.';e.target.disabled=false;renderAll();return}}
+  e.target.disabled=false;renderAll();banner()});
+capsReady=true;
+document.addEventListener('keydown',e=>{if(open<0)return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(t)go(t.dataset.v)});
+$('#list').addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),u=e.target.closest('[data-up]');if(r)toggle(r.dataset.rm);if(u){const i=+u.dataset.up;if(i>0){[st.fav[i-1],st.fav[i]]=[st.fav[i],st.fav[i-1]];save();renderAll()}}});
+for(const[id,key]of[['#nm','name'],['#ty','type'],['#nt','notes']]){const el=$(id);el.value=st[key]||'';el.addEventListener('input',()=>{st[key]=el.value;save();$('#msg').textContent=msgText()})}
+$('#copy').addEventListener('click',()=>{const t=msgText(),n=$('#cnote');
+  try{navigator.clipboard.writeText(t).then(()=>{n.textContent='Copied! Paste it into Messenger, Viber or a text to your photographer.'},()=>{n.textContent='Couldn\'t copy automatically. Press and hold the message below to select and copy it.'})}catch(e){n.textContent='Couldn\'t copy automatically. Press and hold the message below to select and copy it.'}});
+let clrArm=false;
+$('#clr').addEventListener('click',e=>{if(!st.fav.length)return;if(!clrArm){clrArm=true;e.target.textContent='Tap again to clear';setTimeout(()=>{clrArm=false;e.target.textContent='Clear list'},3000);return}clrArm=false;e.target.textContent='Clear list';st.fav=[];save();renderAll()});
+$('#pc').textContent=P.length+' poses in '+new Set(P.map(p=>p.c)).size+' categories';
+const allText=()=>P.map(p=>fname(p)+'\n'+prompt(p)).join('\n\n');
+$('#plist').innerHTML=P.map(p=>`<div class="pl"><b>${fname(p)}</b><p>${prompt(p).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</p></div>`).join('');
+$('#cpall').addEventListener('click',()=>{const n=$('#cpnote');try{navigator.clipboard.writeText(allText()).then(()=>{n.textContent='All '+P.length+' prompts copied, each under its file name.'},()=>{n.textContent='Couldn\'t copy. Press and hold the list below to select it.'})}catch(x){n.textContent='Couldn\'t copy. Press and hold the list below to select it.'}});
+{const fb=$('#fsb'),de=document.documentElement,can=de.requestFullscreen||de.webkitRequestFullscreen;
+ if(!can||document.fullscreenEnabled===false)fb.hidden=true;
+ const lab=()=>{fb.querySelector('span').textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'Exit full screen':'Full screen'};
+ fb.addEventListener('click',()=>{try{const on=document.fullscreenElement||document.webkitFullscreenElement;const p=on?(document.exitFullscreen||document.webkitExitFullscreen).call(document):can.call(de);if(p&&p.catch)p.catch(()=>{fb.hidden=true})}catch(x){fb.hidden=true}});
+ document.addEventListener('fullscreenchange',lab);document.addEventListener('webkitfullscreenchange',lab);}
+{const SK=['white','black'],de=document.documentElement;
+ const setSkin=k=>{de.dataset.skin=k;try{localStorage.setItem('pp.skin',k)}catch(e){}document.querySelectorAll('#skins button').forEach(b=>b.classList.toggle('on',b.dataset.s===k));const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(de).getPropertyValue('--bg').trim()};
+ $('#skb').addEventListener('click',()=>setSkin(SK[(SK.indexOf(de.dataset.skin)+1)%2]));
+ $('#skins').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)setSkin(b.dataset.s)});
+ setSkin(SK.includes(de.dataset.skin)?de.dataset.skin:'white');}
+renderChips();renderAll();
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
