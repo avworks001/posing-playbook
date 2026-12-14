@@ -22,6 +22,10 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#16161a,#f1efe9);--mute:light-dark(#66666e,#a3a2a8);--card:light-dark(#f3f3f1,#1d1d21);--line:light-dark(#e2e1dc,#2e2e33);--acc:light-dark(#e0393e,#ff5f63);--k2:light-dark(#3567d6,#7fa3ff);--k3:light-dark(#b07a12,#e3ab3e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 html[data-skin]{--k2:#3567d6;--k3:#b07a12}
+.homerow{display:flex;justify-content:center;margin-top:10px}
+.homeb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:20px;border:1px solid var(--line);background:transparent;font-weight:700;font-size:15px}
+.homeb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.homeb.on{background:var(--acc);border-color:var(--acc);color:var(--onacc,#141414)}
 html[data-skin] .chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 html[data-skin] .tab.on svg{stroke:var(--acc2)}
 html[data-skin] .say{border-left-color:var(--acc)}
@@ -75,6 +79,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <header class="top">
   <div class="strip"></div>
   <div class="ttl"><div class="brand"><span class="logo"><img src="logo.png" alt="MyCamShop Studio logo" onerror="this.remove()"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" class="lg-bg"/><path class="lg-fg" d="M11 15h4l2-3h6l2 3h4v13H11z" /><circle class="lg-bg" cx="20" cy="21" r="4.2"/></svg></span><span class="bt"><b>MyCamShop Studio</b><h1>Posing Playbook</h1></span></div><div class="tools"><button class="fsb" id="skb" aria-label="Change theme"><span class="sw"></span></button><button class="fsb" id="fsb" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Full screen</span></button></div></div>
+  <div class="homerow"><button class="homeb" id="homeb"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h4v-6h4v6h4V9.5"/></svg>Home</button></div>
   <input id="q" class="search" type="search" placeholder="Search poses, e.g. couple, seated, walk" aria-label="Search poses">
   <div class="chips" id="chips" role="tablist"></div>
 </header>
@@ -221,6 +226,35 @@ pre.msg{white-space:pre-wrap;background:var(--card);border-radius:12px;padding:1
   <button class="tab" data-v="prep"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 12l2 2 4-4"/></svg>Prep</button>
   <button class="tab" data-v="about"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>About</button>
 </nav>
+
+<style>
+.vw{position:fixed;inset:0;z-index:18;background:#000;color:#fff;display:none;flex-direction:column}
+.vw.on{display:flex}
+.vtrack{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.vtrack::-webkit-scrollbar{display:none}
+.vs{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center}
+.vs img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.vs svg{width:min(100%,520px);height:auto;background:#f3f3f1;border-radius:12px}
+.vbar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px 12px;pointer-events:none}
+.vbar>*{pointer-events:auto}
+.vtop{top:0;padding-top:calc(10px + env(safe-area-inset-top));background:linear-gradient(rgb(0 0 0/.55),transparent)}
+.vbot{bottom:0;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgb(0 0 0/.7));flex-wrap:wrap}
+.vbtn{width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255/.16);color:#fff;display:grid;place-items:center;flex:none}
+.vbtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vbtn.on svg{fill:var(--acc);stroke:var(--acc)}
+.vcount{flex:1;text-align:center;font-weight:600;font-size:15px}
+.vname{flex:1 1 100%;min-width:0}.vname b{display:block;font-family:Archivo,Inter,sans-serif;font-size:20px;line-height:1.15}.vname small{opacity:.8;font-size:13px}
+.vhow{min-height:46px;padding:0 18px;border-radius:23px;border:0;background:var(--acc);color:var(--onacc,#141414);font-weight:700;font-size:15px}
+.vnav{display:none}
+@media(hover:hover){.vnav{display:grid;position:absolute;top:50%;transform:translateY(-50%)}.vprev{left:12px}.vnext{right:12px}}
+</style>
+<div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="vtrack" id="vtrack"></div>
+  <div class="vbar vtop"><button class="vbtn" id="vclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="vcount" id="vcount"></span><button class="vbtn" id="vfav" aria-label="Add to my list"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+  <button class="vbtn vnav vprev" id="vprev" aria-label="Previous pose"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="vbtn vnav vnext" id="vnext" aria-label="Next pose"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="vbar vbot"><div class="vname"><b id="vtitle"></b><small id="vmeta"></small></div><button class="vhow" id="vhow">How to do it</button></div>
+</div>
 
 <style>
 .scrim{position:fixed;inset:0;z-index:20;background:rgb(0 0 0/.45);display:none;align-items:flex-end;justify-content:center}
@@ -501,8 +535,8 @@ const isFav=id=>st.fav.includes(id);
 function toggle(id){st.fav=isFav(id)?st.fav.filter(x=>x!==id):[...st.fav,id];save();renderAll()}
 const people=p=>p.f.length===1?'1 person':p.f.length+' people';
 
-function renderChips(){
-  const cs=[['home','Home',0],['all','All',P.length],...Object.entries(CATS).map(([k,v])=>[k,v,P.filter(p=>p.c===k).length]).filter(c=>c[2])];
+function renderChips(){$('#homeb').classList.toggle('on',cat==='home');
+  const cs=[['all','All',P.length],...Object.entries(CATS).map(([k,v])=>[k,v,P.filter(p=>p.c===k).length]).filter(c=>c[2])];
   $('#chips').innerHTML=cs.map(([k,v,n])=>`<button class="chip${k===cat?' on':''}" data-c="${k}" role="tab" aria-selected="${k===cat}">${n?v+' · '+n:v}</button>`).join('');
 }
 function renderHome(){
@@ -537,14 +571,15 @@ function vis(p){return url(p.id)?`<img src="${url(p.id)}" alt="${p.n}">`:draw(p)
 function banner(){const loc=Object.keys(lb).filter(id=>!shared[id]),b=$('#mig');if(!b)return;b.hidden=!(assets&&sdb&&liveOK&&loc.length);if(!b.hidden)$('#migt').textContent=loc.length+(loc.length>1?' photos are':' photo is')+' saved on this phone only. Upload them so your photographer sees them too.'}
 function renderAll(){renderGrid();renderList();renderSheet()}
 function openSheet(i){open=i;renderSheet();$('#scrim').classList.add('on');$('#scrim').setAttribute('aria-hidden','false');$('#fav').focus()}
-function closeSheet(){open=-1;$('#scrim').classList.remove('on');$('#scrim').setAttribute('aria-hidden','true')}
+function closeSheet(){const was=open;open=-1;if($('#vw').classList.contains('on')&&was>=0){const k=shown.indexOf(was);if(k>=0){const t=$('#vtrack');t.scrollTo({left:k*t.clientWidth,behavior:'instant'});setTimeout(vSync,30)}}$('#scrim').classList.remove('on');$('#scrim').setAttribute('aria-hidden','true')}
 function step(d){const pos=shown.indexOf(open),n=shown[pos+d];if(n!==undefined){open=n;renderSheet()}}
 function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.dataset.v===v));$('.top').style.display=v==='poses'?'':'none';scrollTo(0,0)}
 
+$('#homeb').addEventListener('click',()=>{cat='home';q='';$('#q').value='';renderChips();renderGrid();scrollTo(0,0);$('#chips').scrollTo({left:0})});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;renderChips();renderGrid()});
 $('#q').addEventListener('input',e=>{q=e.target.value;renderGrid()});
-$('#grid').addEventListener('click',e=>{const ct=e.target.closest('.cat');if(ct){cat=ct.dataset.c;renderChips();renderGrid();scrollTo(0,0);const on=document.querySelector('.chip.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});return}const h=e.target.closest('[data-h]');if(h){toggle(h.dataset.h);return}const c=e.target.closest('[data-i]');if(c)openSheet(+c.dataset.i)});
-$('#grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openSheet(+c.dataset.i)}});
+$('#grid').addEventListener('click',e=>{const ct=e.target.closest('.cat');if(ct){cat=ct.dataset.c;renderChips();renderGrid();scrollTo(0,0);const on=document.querySelector('.chip.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});return}const h=e.target.closest('[data-h]');if(h){toggle(h.dataset.h);return}const c=e.target.closest('[data-i]');if(c)openViewer(+c.dataset.i)});
+$('#grid').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openViewer(+c.dataset.i)}});
 $('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim'||e.target.id==='close')closeSheet();else if(e.target.id==='fav')toggle(P[open].id);else if(e.target.id==='prev')step(-1);else if(e.target.id==='next')step(1)});
 $('#scrim').addEventListener('click',async e=>{const n=()=>$('#pnote');
   if(e.target.id==='cfn'){const t=fname(P[open]);try{navigator.clipboard.writeText(t).then(()=>{n().textContent='File name copied: '+t},()=>{n().textContent='Press and hold the file name to copy it.'})}catch(x){n().textContent='Press and hold the file name to copy it.'}}
@@ -563,6 +598,27 @@ $('#migb').addEventListener('click',async e=>{const ids=Object.keys(lb).filter(i
   for(const id of ids){$('#migt').textContent='Uploading '+(ok+1)+' of '+ids.length+'…';try{await share(id,lb[id]);ok++}catch(x){$('#migt').textContent='Upload stopped. Check your connection and tap again.';e.target.disabled=false;renderAll();return}}
   e.target.disabled=false;renderAll();banner()});
 capsReady=true;
+let vIdx=-1;
+function vCur(){const t=$('#vtrack');return Math.round(t.scrollLeft/Math.max(1,t.clientWidth))}
+function vSync(){const k=vCur();if(k<0||k>=shown.length)return;vIdx=k;const p=P[shown[k]];
+ $('#vcount').textContent=(k+1)+' / '+shown.length;$('#vtitle').textContent=p.n;$('#vmeta').textContent=CATS[p.c]+' · '+p.d;
+ const f=$('#vfav');f.classList.toggle('on',isFav(p.id));f.setAttribute('aria-label',(isFav(p.id)?'Remove from':'Add to')+' my list')}
+function openViewer(i){const k=shown.indexOf(i);if(k<0)return openSheet(i);
+ const t=$('#vtrack');t.innerHTML=shown.map((j,n)=>{const p=P[j];return `<div class="vs">${url(p.id)?`<img src="${url(p.id)}" alt="${p.n}" ${Math.abs(n-k)>2?'loading="lazy"':''}>`:draw(p)}</div>`}).join('');
+ $('#vw').classList.add('on');document.body.style.overflow='hidden';
+ requestAnimationFrame(()=>{t.scrollTo({left:k*t.clientWidth,behavior:'instant'});vSync()});
+ try{if(location.hash!=='#view')history.pushState(null,'','#view')}catch(e){}}
+function closeViewer(fromPop){if(!$('#vw').classList.contains('on'))return;$('#vw').classList.remove('on');document.body.style.overflow='';$('#vtrack').innerHTML='';
+ if(!fromPop){try{if(location.hash==='#view')history.back()}catch(e){}}}
+function vGo(d){const t=$('#vtrack'),k=Math.min(shown.length-1,Math.max(0,vCur()+d));t.scrollTo({left:k*t.clientWidth,behavior:'smooth'})}
+{let tm;$('#vtrack').addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(vSync,60)},{passive:true});}
+$('#vclose').addEventListener('click',()=>closeViewer());
+$('#vprev').addEventListener('click',()=>vGo(-1));$('#vnext').addEventListener('click',()=>vGo(1));
+$('#vfav').addEventListener('click',()=>{const k=vCur();toggle(P[shown[k]].id);vSync()});
+$('#vhow').addEventListener('click',()=>openSheet(shown[vCur()]));
+window.addEventListener('popstate',()=>{if(open>=0){closeSheet();return}closeViewer(true)});
+window.addEventListener('resize',()=>{if($('#vw').classList.contains('on')&&vIdx>=0){const t=$('#vtrack');t.scrollTo({left:vIdx*t.clientWidth,behavior:'instant'})}});
+document.addEventListener('keydown',e=>{if(open>=0||!$('#vw').classList.contains('on'))return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowLeft')vGo(-1);if(e.key==='ArrowRight')vGo(1)});
 document.addEventListener('keydown',e=>{if(open<0)return;if(e.key==='Escape')closeSheet();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('[data-v]');if(t)go(t.dataset.v)});
 $('#list').addEventListener('click',e=>{const r=e.target.closest('[data-rm]'),u=e.target.closest('[data-up]');if(r)toggle(r.dataset.rm);if(u){const i=+u.dataset.up;if(i>0){[st.fav[i-1],st.fav[i]]=[st.fav[i],st.fav[i-1]];save();renderAll()}}});
